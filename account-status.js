@@ -90,7 +90,7 @@ async function showAccountStatus() {
     location.reload();
   });
 
-  nav.append(hello, makeLink("My account", "account.html"), logout);
+  nav.append(hello, makeLink("Evacuation plan", "elderly-evacuation.html"), makeLink("My account", "account.html"), logout);
 
   // ---- 2. Sign-up card becomes "Your flood alerts" ----
   const alertsOn = profile?.email_alerts === true;
