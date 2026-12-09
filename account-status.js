@@ -93,15 +93,15 @@ async function showAccountStatus() {
   nav.append(hello, makeLink("My account", "account.html"), logout);
 
   // ---- 2. Sign-up card becomes "Your flood alerts" ----
-  const alertsOn = !profile || profile.email_alerts !== false;
+  const alertsOn = profile?.email_alerts === true;
   document.getElementById("signupTitle").textContent = alertsOn
-    ? "📧 Your flood alerts are on"
+    ? "📧 Email alerts preferred"
     : "📧 Your email alerts are off";
   document.getElementById("signupText").textContent =
     (profile && profile.address ? "Alerts for " + profile.address + ". " : "") +
     (alertsOn
-      ? "We'll email you if water levels put your area at risk."
-      : "Turn them on in your account so we can warn you if your area is at risk.");
+      ? "Email preference saved. Live alert delivery is not enabled."
+      : "Manage preferences in your account. Live alert delivery is not enabled.");
   const button = document.getElementById("signupButton");
   button.textContent = "Manage my account";
   button.href = "account.html";
