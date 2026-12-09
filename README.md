@@ -1,47 +1,77 @@
-# 🌊 FloodReady
+# 🌊 FloodReady Yeronga
 
-FloodReady alerts residents of **Yeronga, Brisbane** when the Brisbane River reaches a dangerous level.
+A website that shows live water levels near **Yeronga, Brisbane** and warns residents when flooding starts.
 
-## What it does (this sprint)
+## Files
 
-One feature: it checks the water level and shows an alert when the level reaches the danger level.
+| File | What it does |
+|---|---|
+| `index.html` | What's on the page (structure) |
+| `style.css` | How it looks (design) |
+| `script.js` | How it works (live water levels, flood checks) |
+| `areas.js` | Flood risk by area, and alerts only for at-risk areas |
+
+Keep all four in the same folder.
 
 ## How to run it
 
-1. Download `index.html`.
-2. Double-click it to open it in your web browser.
+- **On your computer:** put the three files in one folder and double-click `index.html`.
+- **Online:** turn on GitHub Pages (Settings → Pages → Branch: main → Save) and open the link.
 
-That's it. There's nothing to install.
+## Features (version 1)
 
-## How it works
+- Live water levels at 5 gauges near Yeronga, refreshed every 10 minutes
+- Each gauge is checked against its official flood levels: Normal, Minor, Moderate or Major
+- An alert pops up when any gauge reaches Minor flooding or higher
+- Live rain radar map of the Yeronga area
+- A "Check on BOM" link on every gauge, for checking accuracy
+- **Flood risk by area:** residents choose their area from a list, or tap "Use my current location" (device GPS). The site looks up the official flood likelihood there (Council's Flood Awareness Map) and only alerts at-risk areas:
 
-The code is in `index.html`, inside the `<script>` tag. It runs one function, `checkWaterLevel()`, which:
+| Council likelihood | Priority | Alert from |
+|---|---|---|
+| High | Priority 1 – Flood prone | Minor flooding |
+| Medium | Priority 2 – At risk | Moderate flooding |
+| Low / Very Low | Priority 3 – Low risk | Major flooding only |
+| None | Safe | No alerts |
+| Lookup failed | Alerts on (safety first) | Minor flooding |
 
-1. **Gets the data** from the API, or from sample data if no API is set yet
-2. **Reads the water level** from the JSON reply
-3. **Shows** the level on the page
-4. **Decides** whether it's safe or dangerous, and pops up an alert if it's dangerous
+**Next version:** email alerts to registered users. The placeholder is `sendEmailAlert()` in `script.js`.
 
-The function runs when the page opens and then every 10 minutes.
+## The 5 locations
 
-## Where to add the BOM API
+| Location | Areas covered | BOM station | Minor / Moderate / Major (m) |
+|---|---|---|---|
+| Brisbane River at St Lucia | Yeronga, Fairfield, St Lucia | 540683 | Not published yet |
+| Oxley Creek mouth | Graceville, Tennyson, Corinda | 540274 | 2.5 / 3.5 / 5.5 |
+| Oxley Creek at Corinda High | Corinda, Sherwood | 540071 | 3.5 / 4.5 / 6.1 |
+| Rocky Waterholes, Muriel Ave | Moorooka, Rocklea, Salisbury | 540433 | 4.2 / 6.3 / 7.8 |
+| Norman Creek, Ekibin Park South | Annerley, Greenslopes, Tarragindi | 540822 | 9.6 / 10.2 / 10.6 |
 
-Look for the 👉 markers in `index.html`:
+Brisbane River at St Lucia is the gauge Brisbane City Council uses for its Yeronga flood alert area.
 
-- `const BOM_API_URL = "";` – put the live data address between the quotes.
-- `data.observations.data[0].water_level_m` – change this if the real JSON uses different field names.
+## Data sources
 
-## Testing the alert
+All free and public, with no sign-up or API key:
 
-Change the number in `SAMPLE_DATA` (currently `2.1`):
+- **Live readings:** Brisbane City Council Open Data, "Telemetry sensors — Rainfall and Stream heights" (CC BY 4.0). These gauges are part of the Bureau of Meteorology's flood warning network.
+- **Sensor list:** Brisbane City Council Open Data, "Telemetry sensors — metadata". The app uses it to match each BOM station number to Council's sensor ID.
+- **Flood levels:** Bureau of Meteorology, *Service Level Specification for Flood Forecasting and Warning Services – Queensland*.
+- **Flood risk:** Brisbane City Council Flood Awareness Map, "Flood Risk Overall" layer.
+- **Map:** Windy.com (live radar). Each area links to Google Maps and Council's Flood Awareness Map for checking.
 
-- Below `1.7` → shows **Safe**
-- `1.7` or above → shows **DANGER** and pops up an alert
+## How to test accuracy
 
-## Known limitation
+The same gauge readings go to both Council and BOM, so they should match.
 
-BOM publishes river heights as web pages, not as JSON, and browsers block websites from reading BOM's data directly (this is called CORS). Live data will need either a browser-friendly source, such as Brisbane City Council's open data API, or a small proxy server. That's planned for a future sprint.
+1. Open the website and note a gauge's reading and time.
+2. Click **Check on BOM ↗** on that gauge.
+3. Find the same time in BOM's table ("Data as Table") and compare the two numbers.
+4. Record the results in a test log: date, gauge, our reading, BOM's reading, difference.
 
-## Data source
+A small difference can happen if the two readings were taken a few minutes apart.
 
-Flood level for the Brisbane River City Gauge (BOM station 540198). Data © Bureau of Meteorology.
+## Known limitations
+
+- St Lucia has no published flood levels, so it shows its reading but doesn't trigger alerts.
+- Alerts only work while the page is open. Email alerts need a server (next version).
+- If a sensor ID can't be found automatically, type it into `sensorId` in `script.js`.
